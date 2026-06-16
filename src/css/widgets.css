@@ -1,0 +1,287 @@
+/* Order Summary */
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.summary-row.discount {
+  color: #10b981;
+  font-weight: 500;
+}
+
+.summary-row.total {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--text-main);
+  border-top: 1.5px dashed var(--border-color);
+  margin-top: 12px;
+  padding-top: 14px;
+}
+
+/* Highlight total amount in accent color */
+.summary-row.total span:last-child {
+  color: #a78bfa; /* soft purple highlight */
+  font-size: 20px;
+  font-weight: 800;
+  text-shadow: 0 0 10px rgba(167, 139, 250, 0.2);
+}
+
+.summary-warning {
+  background-color: #4c0519;
+  border: 1px solid #be123c;
+  color: #fecdd3;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  margin-top: 14px;
+  line-height: 1.4;
+}
+
+/* Specific background color for Order Summary card */
+.layout-grid > div:last-child > .section-card:first-child {
+  background-color: #252525;
+}
+
+/* Cart Change History (Undo/Redo) */
+.history-controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.history-controls button {
+  padding: 8px 16px;
+  font-size: 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: #2a2a2a;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.history-controls button:hover:not(:disabled) {
+  background-color: #3e3e3e;
+  color: var(--text-main);
+  border-color: #555555;
+}
+
+.history-controls button:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.history-list {
+  list-style: none;
+  font-size: 13px;
+  color: var(--text-muted);
+  max-height: 160px;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: #1a1a1a;
+  padding: 4px 0;
+}
+
+.history-list li {
+  padding: 8px 14px;
+  border-bottom: 1px solid #2a2a2a;
+  transition: background-color 0.15s ease;
+  color: #a0a0a0;
+}
+
+.history-list li:last-child {
+  border-bottom: none;
+}
+
+.history-list li:hover {
+  background-color: #2a2a2a;
+  color: #ffffff;
+}
+
+.history-list li.current {
+  color: #c084fc;
+  background-color: #2e1a47; /* dark purple theme */
+  font-weight: 600;
+}
+
+/* Checkout Queue */
+.queue-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.queue-form input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: #2a2a2a;
+  color: #ffffff;
+  font-size: 13px;
+  outline: none;
+}
+
+.queue-form button {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.queue-form button:hover {
+  background-color: var(--color-primary-hover);
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.4);
+}
+
+.queue-list {
+  list-style: none;
+  font-size: 13px;
+}
+
+.queue-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+  background-color: #1a1a1a;
+  transition: all 0.2s ease;
+  color: #ffffff;
+}
+
+.queue-list li.processing {
+  border-color: #059669;
+  background-color: #064e3b;
+}
+
+.queue-position {
+  background-color: #2a2a2a;
+  color: #ffffff;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  margin-right: 10px;
+}
+
+.queue-list li.processing .queue-position {
+  background-color: #10b981;
+}
+
+.queue-list button {
+  background-color: #064e3b;
+  color: #a7f3d0;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid #059669;
+  padding: 6px 12px;
+}
+
+.queue-list button:hover {
+  background-color: #047857;
+}
+
+.queue-empty {
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+  padding: 12px 0;
+}
+
+/* Loyalty Checker */
+.loyalty-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.loyalty-form input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: #2a2a2a;
+  color: #ffffff;
+  font-size: 13px;
+  outline: none;
+}
+
+.loyalty-form button {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.loyalty-form button:hover {
+  background-color: var(--color-primary-hover);
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.4);
+}
+
+.loyalty-result {
+  font-size: 13px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  line-height: 1.5;
+}
+
+.loyalty-result.eligible {
+  background-color: #064e3b;
+  color: #a7f3d0;
+  border-color: #059669;
+}
+
+.loyalty-result.eligible button {
+  background-color: #10b981;
+  color: #fff;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-weight: 600;
+  margin-left: 8px;
+}
+
+.loyalty-result.eligible button:hover {
+  background-color: #059669;
+}
+
+.loyalty-result.not-eligible {
+  background-color: #4c0519;
+  color: #fecdd3;
+  border-color: #be123c;
+}
+
+.loyalty-result.idle {
+  background-color: #1a1a1a;
+  color: var(--text-muted);
+  border-color: var(--border-color);
+}
+
+/* Error boundary fallback */
+.error-fallback {
+  background-color: #4c0519;
+  border: 1px solid #be123c;
+  color: #fecdd3;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+}
+
+.error-fallback strong {
+  display: block;
+  margin-bottom: 6px;
+}

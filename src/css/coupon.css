@@ -1,0 +1,243 @@
+.coupon-input-wrapper {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.coupon-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  background-color: #2a2a2a;
+  color: #ffffff;
+  outline: none;
+}
+
+.coupon-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 8px rgba(124, 58, 237, 0.4);
+}
+
+.suggestions-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #1e1e1e;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  margin-top: 6px;
+  box-shadow: var(--shadow-lg);
+  max-height: 220px;
+  overflow-y: auto;
+  z-index: 50;
+  list-style: none;
+  padding: 4px 0;
+}
+
+.suggestion-item {
+  padding: 10px 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  transition: all 0.15s ease;
+  color: #ffffff;
+}
+
+.suggestion-item:hover,
+.suggestion-item.active {
+  background-color: #2a2a2a;
+}
+
+.suggestion-code {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.suggestion-desc {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.coupon-feedback {
+  font-size: 13px;
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+.coupon-feedback.error {
+  color: #ef4444;
+}
+
+.coupon-feedback.success {
+  color: #10b981;
+}
+
+.applied-coupons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.coupon-chip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 120px;
+  min-width: 260px;
+  flex: 1 1 calc(50% - 16px);
+  max-width: 100%;
+  border-radius: 12px;
+  padding: 16px 20px 16px 54px; /* Space on left for vertical rotated label */
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  color: #ffffff;
+  gap: 0;
+  
+  /* Ticket notched shape at center of left/right edges */
+  background: 
+    radial-gradient(circle at 0px 50%, var(--bg-primary) 8px, transparent 9px) no-repeat,
+    radial-gradient(circle at 100% 50%, var(--bg-primary) 8px, transparent 9px) no-repeat,
+    linear-gradient(135deg, #1e152a, #130f1a); /* Fallback purple */
+}
+
+/* 1st card style: dark purple */
+.coupon-chip:nth-child(3n+1) {
+  background: 
+    radial-gradient(circle at 0px 50%, var(--bg-primary) 8px, transparent 9px) no-repeat,
+    radial-gradient(circle at 100% 50%, var(--bg-primary) 8px, transparent 9px) no-repeat,
+    linear-gradient(135deg, #1e152a, #130f1a);
+}
+.coupon-chip:nth-child(3n+1)::before {
+  background-color: #7c3aed;
+}
+
+/* 2nd card style: dark orange-pink */
+.coupon-chip:nth-child(3n+2) {
+  background: 
+    radial-gradient(circle at 0px 50%, var(--bg-primary) 8px, transparent 9px) no-repeat,
+    radial-gradient(circle at 100% 50%, var(--bg-primary) 8px, transparent 9px) no-repeat,
+    linear-gradient(135deg, #2a1510, #170c0a);
+}
+.coupon-chip:nth-child(3n+2)::before {
+  background-color: #ea580c;
+}
+
+/* 3rd card style: dark blue-teal */
+.coupon-chip:nth-child(3n) {
+  background: 
+    radial-gradient(circle at 0px 50%, var(--bg-primary) 8px, transparent 9px) no-repeat,
+    radial-gradient(circle at 100% 50%, var(--bg-primary) 8px, transparent 9px) no-repeat,
+    linear-gradient(135deg, #0d2524, #081616);
+}
+.coupon-chip:nth-child(3n)::before {
+  background-color: #0d9488;
+}
+
+/* Left colored vertical sidebar with dashed perforation border */
+.coupon-chip::before {
+  content: "DISCOUNT";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: #ffffff;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  border-right: 1.5px dashed rgba(255, 255, 255, 0.3);
+}
+
+/* Large bold discount text on coupon card */
+.coupon-chip span {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+  display: inline-block;
+  letter-spacing: -0.5px;
+}
+
+/* Barcode visual element below the value (light lines on dark card) */
+.coupon-chip span::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 22px;
+  margin-top: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0.35) 1px,
+    transparent 1px,
+    transparent 3px,
+    rgba(255, 255, 255, 0.35) 3px,
+    rgba(255, 255, 255, 0.35) 5.5px,
+    transparent 5.5px,
+    transparent 7px
+  );
+  background-size: 20px 100%;
+  opacity: 0.6;
+}
+
+/* VIEW and REDEEM text buttons on bottom right */
+.coupon-chip::after {
+  content: "VIEW   REDEEM";
+  position: absolute;
+  bottom: 12px;
+  right: 18px;
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #cbd5e1;
+  opacity: 0.6;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.coupon-chip:hover::after {
+  color: #ffffff;
+  opacity: 1;
+}
+
+/* Close/Delete button absolute on top right (muted red with dark hover) */
+.coupon-chip button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: #dc2626;
+  color: #ffffff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+  line-height: 1;
+}
+
+.coupon-chip button:hover {
+  background-color: #7f1d1d;
+  color: #fca5a5;
+}
